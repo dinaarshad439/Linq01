@@ -18,10 +18,24 @@ namespace Linq01
 
             #region Q2)  Getting a list of only the product names from ProductList
 
-            var l2 = Source.ProductList;
-            foreach (var item in l2) { Console.WriteLine($"{item.ProductName}"); }
+            //var l2 = Source.ProductList;
+            //foreach (var item in l2) { Console.WriteLine($"{item.ProductName}"); }
 
             #endregion
+
+            #region Q3) Sorting all products by UnitPrice (ascending)
+
+            var l3 = Source.ProductList.OrderBy(p => p.UnitPrice);
+            foreach (var item in l3) { Console.WriteLine($"{item.ProductName} - {item.UnitPrice}"); }
+            #endregion
+              
+            #region Q4)  Getting all products where UnitPrice is between 10 and 30 
+
+            var l4 = Source.ProductList.Where(p => p.UnitPrice >= 10 && p.UnitPrice <= 30);
+            foreach (var item in l4) { Console.WriteLine($"{item.ProductName} - {item.UnitPrice}"); }
+            #endregion
+
+
         }
     }
 }
