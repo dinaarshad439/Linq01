@@ -68,8 +68,13 @@ namespace Linq01
             #endregion
 
             #region Q8) Sorting ProductList by Category ascending, then within each category, sort by UnitPrice descending. 
-            var l8 = Source.ProductList.OrderBy(p => p.Category).ThenByDescending(p => p.UnitPrice);
-            foreach (var item in l8) { Console.WriteLine($"{item.ProductName} - {item.Category} - {item.UnitPrice} "); }
+            //var l8 = Source.ProductList.OrderBy(p => p.Category).ThenByDescending(p => p.UnitPrice);
+            //foreach (var item in l8) { Console.WriteLine($"{item.ProductName} - {item.Category} - {item.UnitPrice} "); }
+            #endregion
+
+            #region Q9) Getting all products from the "Beverages" category, sorted by UnitsInStock descending.
+            var l9 = Source.ProductList.Where(p => p.Category == "Beverages").OrderByDescending(p => p.UnitsInStock);
+            foreach (var item in l9) { Console.WriteLine($"{item.ProductName} - {item.UnitsInStock} "); }
             #endregion
 
         }
