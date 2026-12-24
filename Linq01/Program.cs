@@ -47,21 +47,26 @@ namespace Linq01
 
             #region Q6) Anonymous type with Name, Price, and StockStatus
 
-            var l6 = Source.ProductList.Select(
-                p => new
-                {
-                    Name = p.ProductName,
-                    Price = p.UnitPrice,
-                    StockStatus = p.UnitsInStock > 0 ? "Avaliable" : "Out of Stock",
-                }
-                );
+            //var l6 = Source.ProductList.Select(
+            //    p => new
+            //    {
+            //        Name = p.ProductName,
+            //        Price = p.UnitPrice,
+            //        StockStatus = p.UnitsInStock > 0 ? "Avaliable" : "Out of Stock",
+            //    }
+            //    );
 
-            foreach (var item in l6) {Console.WriteLine($"{item.Name} - {item.Price} - {item.StockStatus}");}
+            //foreach (var item in l6) {Console.WriteLine($"{item.Name} - {item.Price} - {item.StockStatus}");}
 
             #endregion
 
+            #region Q7) Printing each product's name along with its position (1-based) in the list
 
-            
+            var l7 = Source.ProductList.
+                Select((p, index) => $"{index + 1}.{p.ProductName}");
+            foreach (var item in l7) { Console.WriteLine(item); }
+            #endregion
+
         }
     }
 }
