@@ -73,10 +73,20 @@ namespace Linq01
             #endregion
 
             #region Q9) Getting all products from the "Beverages" category, sorted by UnitsInStock descending.
-            var l9 = Source.ProductList.Where(p => p.Category == "Beverages").OrderByDescending(p => p.UnitsInStock);
-            foreach (var item in l9) { Console.WriteLine($"{item.ProductName} - {item.UnitsInStock} "); }
+
+            //var l9 = Source.ProductList.Where(p => p.Category == "Beverages").OrderByDescending(p => p.UnitsInStock);
+            //foreach (var item in l9) { Console.WriteLine($"{item.ProductName} - {item.UnitsInStock} "); }
             #endregion
 
+            #region Q10) Query syntax with compound from clause: orders in 1997 or later
+
+            var l10 =
+                from Customer in Source.CustomerList
+                from Order in Customer.Orders
+                where Order.OrderDate.Year >= 1997
+                select new { Customer.CustomerID, Order.OrderDate };
+            foreach (var item in l10) { Console.WriteLine($"{item.CustomerID} | {item.OrderDate}"); }
+            #endregion
         }
     }
 }
