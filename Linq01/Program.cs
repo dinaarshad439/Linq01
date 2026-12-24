@@ -80,12 +80,17 @@ namespace Linq01
 
             #region Q10) Query syntax with compound from clause: orders in 1997 or later
 
-            var l10 =
-                from Customer in Source.CustomerList
-                from Order in Customer.Orders
-                where Order.OrderDate.Year >= 1997
-                select new { Customer.CustomerID, Order.OrderDate };
-            foreach (var item in l10) { Console.WriteLine($"{item.CustomerID} | {item.OrderDate}"); }
+            //var l10 =
+            //    from Customer in Source.CustomerList
+            //    from Order in Customer.Orders
+            //    where Order.OrderDate.Year >= 1997
+            //    select new { Customer.CustomerID, Order.OrderDate };
+            //foreach (var item in l10) { Console.WriteLine($"{item.CustomerID} | {item.OrderDate}"); }
+            #endregion
+
+            #region Q11)
+            var l11 = Source.ProductList.Select((p, index) => new { Position = index + 1, p.ProductName });
+            foreach (var item in l11) { Console.WriteLine($"{item.Position}.{item.ProductName}"); }
             #endregion
         }
     }
