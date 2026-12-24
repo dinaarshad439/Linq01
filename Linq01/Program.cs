@@ -1,5 +1,7 @@
 ﻿
 using System.Collections;
+using System.Diagnostics.Metrics;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace Linq01
 {
     internal class Program
@@ -95,11 +97,20 @@ namespace Linq01
 
             #region Q12) Sorting first by-word length and then by a case -insensitive sort of the words in an array. 
 
-            string[] arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+            //string[] arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
 
-            var l12 = arr.OrderBy(p => p.Length).ThenBy(p => p, StringComparer.OrdinalIgnoreCase);
+            //var l12 = arr.OrderBy(p => p.Length).ThenBy(p => p, StringComparer.OrdinalIgnoreCase);
 
-            foreach (var item in l12){ Console.WriteLine(item); }
+            //foreach (var item in l12){ Console.WriteLine(item); }
+            #endregion
+
+            #region Q13) Creating a list of all digits in the array whose second letter is 'i' that is reversed from the order in the original array
+           
+            string[] digits = { "Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven" };
+
+            var l13 = digits.Where(p => p.Length > 1 && p[1] == 'i');
+
+            foreach (var digit in l13) { Console.WriteLine(digit); }
             #endregion
         }
     }
