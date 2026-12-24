@@ -37,15 +37,31 @@ namespace Linq01
 
             #region Q5) Getting all products that are in stock (UnitsInStock > 0) and belong to the "Condiments" category.
 
-            var l5 = Source.ProductList.Where(
-                p => p.UnitsInStock > 0 && 
-                p.Category != null && 
-                p.Category.IndexOf("Condiments", StringComparison.OrdinalIgnoreCase)>0 );
+            //var l5 = Source.ProductList.Where(
+            //    p => p.UnitsInStock > 0 && 
+            //    p.Category != null && 
+            //    p.Category.IndexOf("Condiments", StringComparison.OrdinalIgnoreCase)>0 );
 
-            foreach (var item in l5) { Console.WriteLine($"{item.ProductName} - {item.UnitPrice} - {item.UnitsInStock} - {item.Category}"); }
+            //foreach (var item in l5) { Console.WriteLine($"{item.ProductName} - {item.UnitPrice} - {item.UnitsInStock} - {item.Category}"); }
+            #endregion
+
+            #region Q6) Anonymous type with Name, Price, and StockStatus
+
+            var l6 = Source.ProductList.Select(
+                p => new
+                {
+                    Name = p.ProductName,
+                    Price = p.UnitPrice,
+                    StockStatus = p.UnitsInStock > 0 ? "Avaliable" : "Out of Stock",
+                }
+                );
+
+            foreach (var item in l6) {Console.WriteLine($"{item.Name} - {item.Price} - {item.StockStatus}");}
+
             #endregion
 
 
+            
         }
     }
 }
