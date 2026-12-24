@@ -62,9 +62,14 @@ namespace Linq01
 
             #region Q7) Printing each product's name along with its position (1-based) in the list
 
-            var l7 = Source.ProductList.
-                Select((p, index) => $"{index + 1}.{p.ProductName}");
-            foreach (var item in l7) { Console.WriteLine(item); }
+            //var l7 = Source.ProductList.
+            //    Select((p, index) => $"{index + 1}.{p.ProductName}");
+            //foreach (var item in l7) { Console.WriteLine(item); }
+            #endregion
+
+            #region Q8) Sorting ProductList by Category ascending, then within each category, sort by UnitPrice descending. 
+            var l8 = Source.ProductList.OrderBy(p => p.Category).ThenByDescending(p => p.UnitPrice);
+            foreach (var item in l8) { Console.WriteLine($"{item.ProductName} - {item.Category} - {item.UnitPrice} "); }
             #endregion
 
         }
