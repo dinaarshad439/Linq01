@@ -88,9 +88,18 @@ namespace Linq01
             //foreach (var item in l10) { Console.WriteLine($"{item.CustomerID} | {item.OrderDate}"); }
             #endregion
 
-            #region Q11)
-            var l11 = Source.ProductList.Select((p, index) => new { Position = index + 1, p.ProductName });
-            foreach (var item in l11) { Console.WriteLine($"{item.Position}.{item.ProductName}"); }
+            #region Q11) Showing position number alongside ProductName
+            //var l11 = Source.ProductList.Select((p, index) => new { Position = index + 1, p.ProductName });
+            //foreach (var item in l11) { Console.WriteLine($"{item.Position}.{item.ProductName}"); }
+            #endregion
+
+            #region Q12) Sorting first by-word length and then by a case -insensitive sort of the words in an array. 
+
+            string[] arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+
+            var l12 = arr.OrderBy(p => p.Length).ThenBy(p => p, StringComparer.OrdinalIgnoreCase);
+
+            foreach (var item in l12){ Console.WriteLine(item); }
             #endregion
         }
     }
